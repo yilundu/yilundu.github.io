@@ -942,7 +942,7 @@
           <section class="essay-section" id="thesis">
             <div class="section-label">The thesis</div>
             <h2>Blending amortization and inference</h2>
-            <p>I call this division of work between learning and inference the <strong>amortization boundary</strong>. Learning can <a href="https://gershmanlab.com/pubs/GershmanGoodman14.pdf">amortize recurring decisions</a> by building reusable rules that respond to new inputs without searching over alternatives each time. Inference can use learned models to compare and revise possible solutions for the current problem. For example, a robot can use a learned policy to choose a grasp directly, or use a learned model to evaluate several possible grasps before choosing one. The boundary marks which choices are resolved by a learned rule and which remain open to problem-specific search, selection, or refinement. Here, <strong>inference</strong> refers to this latter process.</p>
+            <p>I call this division of work between learning and inference the <strong>amortization boundary</strong>. Learning can <a href="https://gershmanlab.com/pubs/GershmanGoodman14.pdf">amortize repeated decisions</a> by building reusable rules that directly make predictions on new inputs. Inference can use learned models to compare and revise possible solutions for the current problem. For example, a robot can use a learned policy to choose a grasp directly, or use a learned model to evaluate several possible grasps before choosing one. The boundary marks which choices are resolved by a learned rule and which remain open to problem-specific search, selection, or refinement. Here, <strong>inference</strong> refers to this latter process.</p>
 
             <p>The boundary trades computation for flexibility. Repeated search wastes computation when a learned rule can already make the decision reliably. If a new goal or constraint falls outside what a learned rule can handle, the system needs a way to reconsider its decisions. The aim is therefore not to maximize inference, but to leave open the choices whose values cannot safely be determined in advance.</p>
 
@@ -952,16 +952,7 @@
 
             <p><a href="https://doi.org/10.1023/A:1010095604496">Program specialization</a> offers a useful analogy for the amortization boundary. A programmer can compile known assumptions into an efficient executable, while retaining a higher-level program in which those assumptions can be revised. A direct neural policy resembles an aggressively specialized executable. It is fast to run, but hard to adapt when a new problem violates its compiled assumptions. An energy function or world model can preserve a higher-level description of possible solutions or futures that sampling, optimization, or planning specializes for the current problem.</p>
 
-            <p>The representation of a task also determines how much of the problem can be resolved through inference. A planner does not need to search over every motor command. Instead, it can search over task-relevant states, subgoals, or trajectories while learned skills handle familiar local transitions. A well-engineered representation enables effective inference and generalization.</p>
-
-            <p>This suggests four practical steps.</p>
-
-            <ol class="design-recipe">
-              <li>Identify a decision whose answer changes across tasks while the structure needed to evaluate alternatives remains reusable.</li>
-              <li>Choose a level of representation at which that choice can be inspected and revised.</li>
-              <li>Learn reusable structure that helps resolve the choice without fixing it in advance.</li>
-              <li>Use inference to resolve it for the current problem.</li>
-            </ol>
+            <p>The representation of a task also determines how much of the problem can be resolved through inference. A planner does not need to search over every motor command. Instead, it can search over task-relevant states, subgoals, or trajectories while learned skills handle repeated local transitions. A well-engineered representation enables effective inference and generalization.</p>
 
             <p>My <a href="https://dspace.mit.edu/entities/publication/7165045b-d9de-4fa7-a9de-8507f0c2908c">PhD thesis</a> developed this approach for the composition of learned energy landscapes. Here I use the amortization boundary to examine how the same general principle can shape both the solutions a system constructs and the computation it uses to construct them.</p>
           </section>
