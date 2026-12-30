@@ -271,7 +271,7 @@ a:hover {
   margin-bottom: 0;
 }
 
-.bio-section p,
+.bio-section p:not(.bio-lead),
 .research-introduction p,
 .research-card > p,
 .news-list li,
@@ -314,7 +314,6 @@ a:hover {
 
 .guiding-question .guiding-question-explanation {
   max-width: 850px;
-  margin: 0;
   color: #39454a;
   font-size: inherit;
   line-height: inherit;
@@ -351,9 +350,9 @@ a:hover {
   width: 100%;
   max-width: 890px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(190px, 25vw, 232px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 32%) minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
+  gap: 18px;
   margin: 0 0 25px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -388,81 +387,52 @@ a:hover {
   text-wrap: balance;
 }
 
-.framework-detail {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.5;
-  text-wrap: balance;
-}
-
 .framework-bridge {
-  min-width: 0;
   display: grid;
-  grid-template-rows: auto 30px;
-  justify-items: center;
-  align-items: center;
-  gap: 6px;
+  gap: 10px;
   color: var(--accent);
-  text-align: center;
 }
 
-.framework-bridge-label {
-  display: block;
-  max-width: 100%;
-  white-space: nowrap;
+.framework-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.framework-flow--return {
+  flex-direction: column-reverse;
+}
+
+.framework-actions {
   color: var(--muted);
   font-size: 14px;
   font-weight: 650;
-  letter-spacing: 0.005em;
   line-height: 1.4;
   text-align: center;
 }
 
-.framework-arrow {
-  display: block;
-  color: var(--accent);
-  opacity: 0.82;
+.framework-actions span + span::before {
+  content: "· ";
 }
 
-.framework-arrow--horizontal {
-  width: min(218px, 100%);
-  height: 30px;
+.framework-arrow {
+  width: 100%;
+  max-width: 268px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.framework-flow--return .framework-arrow {
+  transform: rotate(180deg);
 }
 
 .framework-arrow--vertical {
   display: none;
 }
-
-.framework-arrow svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.framework-arrow-line,
-.framework-arrow-head {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.framework-arrow-head {
-  stroke-linejoin: round;
-}
-
-.framework-arrow-line--soft,
-.framework-arrow-line--strong {
-  opacity: 1;
-}
-
-.framework-arrow-origin {
-  fill: currentColor;
-  opacity: 1;
-}
-
 
 .research-grid {
   display: grid;
@@ -997,33 +967,45 @@ a:hover {
 @media (max-width: 860px) {
   .research-framework {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 18px 0 20px;
-  }
-
-  .framework-stage {
-    width: min(100%, 560px);
-    margin-inline: auto;
+    gap: 12px;
+    padding: 18px 0;
   }
 
   .framework-bridge {
-    grid-template-rows: auto 60px;
-    gap: 5px;
-    margin: 2px 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
   }
 
-  .framework-bridge-label {
-    font-size: 14px;
+  .framework-flow {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 12px;
   }
 
-  .framework-arrow--horizontal {
+  .framework-flow--return {
+    flex-direction: row-reverse;
+  }
+
+  .framework-actions {
+    display: grid;
+    text-align: right;
+  }
+
+  .framework-flow--return .framework-actions {
+    text-align: left;
+  }
+
+  .framework-actions span + span::before {
+    content: none;
+  }
+
+  .framework-arrow {
     display: none;
   }
 
   .framework-arrow--vertical {
-    width: 30px;
-    height: 60px;
     display: block;
+    width: 24px;
   }
 }
 
@@ -1187,12 +1169,13 @@ a:hover {
     <main id="main-content" class="main-content">
       <section class="content-section bio-section" id="about">
         <h2 class="sr-only">About Yilun Du</h2>
-        <p class="bio-lead">We study how intelligent systems can learn reusable models, then compose and reason with them at inference time.</p>
+        <p class="bio-lead">We study how intelligent systems can acquire reusable knowledge, compose and reason with it at inference time, and reorganize it through experience.</p>
         <aside class="guiding-question" aria-labelledby="guiding-question-text">
-          <p class="bio-lead guiding-question-text" id="guiding-question-text"><span class="guiding-question-label">Central question:</span> What should models represent so that inference-time reasoning can solve novel problems?</p>
-          <p class="guiding-question-explanation">Unfamiliar tasks can often be decomposed into locally familiar pieces. We develop learned models of these components—from constraints on valid solutions to predictions of how actions change the world—so that the same knowledge can be adapted and used to solve different, unseen problems. We use inference as a tool to combine relevant models and search for solutions that satisfy and are consistent across models.</p>
+          <p class="bio-lead guiding-question-text" id="guiding-question-text"><span class="guiding-question-label">Central question:</span> What should intelligent systems learn in advance, what should they construct at inference time, and how should this division change with experience?</p>
+          <p class="guiding-question-explanation">Unfamiliar tasks can often be decomposed into locally familiar pieces. We develop learned models of these components, ranging from constraints on valid solutions to predictions of how actions change the world. Inference allows us to compose these models and search for solutions to new problems that are consistent across models.</p>
+          <p class="guiding-question-explanation">We are also interested in how intelligent systems can autonomously discover these reusable components. In the process of solving a new problem, an agent can actively explore its environment, acquire new knowledge, and immediately reason with this knowledge. Across problems, the agent can identify common structure in its solutions and reorganize its knowledge into increasingly general abstractions. A solution that initially requires substantial reasoning can itself become a reusable component for solving more complex problems.</p>
         </aside>
-        <p>Energy-based and diffusion models are our main tools for capturing and composing this structure. We have studied these ideas across generation, reasoning, and decision making, including systems that coordinate multiple models or agents. A central goal of our research is to build robots that can combine knowledge of objects, dynamics, and skills to plan and act in unfamiliar environments.</p>
+        <p>Energy-based and diffusion models are our main tools for capturing and composing this structure. We study these ideas across generation, reasoning, and decision making, including systems that coordinate multiple models or agents. Our long-term goal is to understand how machines can autonomously develop increasingly general intelligence through interaction with the physical world.</p>
         <p>I lead the <a href="https://embodied-minds-lab.github.io/" target="_blank" rel="noreferrer noopener">Embodied Minds Lab</a> at Harvard and am a part-time research scientist at <a href="https://research.nvidia.com/person/yilun-du" target="_blank" rel="noreferrer noopener">NVIDIA Research</a>. I received my PhD from MIT EECS, advised by Leslie Kaelbling, Tomas Lozano-Pérez, and Joshua B. Tenenbaum. Before Harvard, I held research roles at OpenAI and Google DeepMind.</p>
       </section>
 
@@ -1200,35 +1183,34 @@ a:hover {
         <div class="section-heading-row">
           <h2>Research</h2>
         </div>
-        <div class="research-framework" role="img" aria-label="During training, learn patterns and relationships shared across tasks. At inference time, use sampling, optimization, composition, and planning to solve new problems.">
-          <div class="framework-stage framework-stage--training">
-            <span class="framework-label">During training</span>
-            <strong>Learn reusable knowledge</strong>
-            <span class="framework-detail">Patterns and relationships shared across tasks</span>
+        <div class="research-framework" role="img" aria-label="Learning and inference form a feedback loop. Learning provides reusable knowledge for inference. We sample, optimize, compose, and plan to solve unfamiliar problems. As we solve them, we explore, abstract, and reorganize what we learn.">
+          <div class="framework-stage">
+            <span class="framework-label">Learning</span>
+            <strong>Acquire reusable knowledge</strong>
           </div>
           <div class="framework-bridge" aria-hidden="true">
-            <span class="framework-bridge-label">sample&nbsp;·&nbsp;optimize&nbsp;·&nbsp;compose&nbsp;·&nbsp;plan</span>
-            <span class="framework-arrow framework-arrow--horizontal">
-              <svg viewBox="0 0 220 30" preserveAspectRatio="none" focusable="false" aria-hidden="true">
-                <circle class="framework-arrow-origin" cx="7" cy="15" r="3.2"></circle>
-                <path class="framework-arrow-line framework-arrow-line--soft" d="M10 15H108"></path>
-                <path class="framework-arrow-line framework-arrow-line--strong" d="M108 15H208"></path>
-                <path class="framework-arrow-head" d="M198 6L208 15L198 24"></path>
+            <div class="framework-flow">
+              <span class="framework-actions"><span>Sample</span> <span>Optimize</span> <span>Compose</span> <span>Plan</span></span>
+              <svg class="framework-arrow" viewBox="0 0 268 24" focusable="false">
+                <path d="M4 19 Q134 -10 264 19 M256 11 L264 19 L253 23"></path>
               </svg>
-            </span>
-            <span class="framework-arrow framework-arrow--vertical">
-              <svg viewBox="0 0 30 64" preserveAspectRatio="none" focusable="false" aria-hidden="true">
-                <circle class="framework-arrow-origin" cx="15" cy="5" r="3.1"></circle>
-                <path class="framework-arrow-line framework-arrow-line--soft" d="M15 8V31"></path>
-                <path class="framework-arrow-line framework-arrow-line--strong" d="M15 31V55"></path>
-                <path class="framework-arrow-head" d="M7 47L15 56L23 47"></path>
+              <svg class="framework-arrow framework-arrow--vertical" viewBox="0 0 24 82" focusable="false">
+                <path d="M20 4 Q-8 41 20 78 M10 74 L20 78 L20 67"></path>
               </svg>
-            </span>
+            </div>
+            <div class="framework-flow framework-flow--return">
+              <span class="framework-actions"><span>Explore</span> <span>Abstract</span> <span>Reorganize</span></span>
+              <svg class="framework-arrow" viewBox="0 0 268 24" focusable="false">
+                <path d="M4 19 Q134 -10 264 19 M256 11 L264 19 L253 23"></path>
+              </svg>
+              <svg class="framework-arrow framework-arrow--vertical" viewBox="0 0 24 82" focusable="false">
+                <path d="M20 4 Q-8 41 20 78 M10 74 L20 78 L20 67"></path>
+              </svg>
+            </div>
           </div>
-          <div class="framework-stage framework-stage--inference">
-            <span class="framework-label">At inference time</span>
-            <strong>Solve new problems</strong>
-            <span class="framework-detail">New goals, constraints, and environments</span>
+          <div class="framework-stage">
+            <span class="framework-label">Inference</span>
+            <strong>Solve unfamiliar problems</strong>
           </div>
         </div>
         <div class="research-grid">
@@ -1245,7 +1227,7 @@ a:hover {
           <article class="research-card">
             <h3><a class="research-topic-link" href="#publications" data-topic-link="reasoning">Compositional Inference</a></h3>
             <p class="research-division"><span><strong>Knowledge</strong>Concepts, constraints, and skills</span><span><strong>Reasoning</strong>Compose and solve</span></p>
-            <p>We study how to combine learned models and task requirements to define new inference problems. Models of concepts, constraints, and skills provide reusable components, while inference searches for solutions that satisfy the combined requirements. This lets us tackle new combinations without learning a separate model for each complete task.</p>
+            <p>We study how to combine learned models and task requirements to define new inference problems. Models of concepts, constraints, and skills provide reusable components, while inference searches for solutions that satisfy the combined requirements. We are also interested in how these compositional components can be discovered automatically from data and experience.</p>
             <p class="representative-work"><strong>Examples:</strong>
               <span class="representative-example"><a href="https://energy-based-model.github.io/Compositional-Visual-Generation-with-Composable-Diffusion-Models/" target="_blank" rel="noreferrer noopener">Composable diffusion models</a> combine learned concepts to generate unfamiliar combinations.</span>
               <span class="representative-example"><a href="https://diffusion-planning.github.io/" target="_blank" rel="noreferrer noopener">Diffuser</a> reuses a trajectory model under different goals and constraints.</span>
@@ -1254,8 +1236,8 @@ a:hover {
           </article>
           <article class="research-card">
             <h3><a class="research-topic-link" href="#publications" data-topic-link="world-embodied">World Models &amp; Robotics</a></h3>
-            <p class="research-division"><span><strong>Knowledge</strong>World dynamics</span><span><strong>Reasoning</strong>Predict and plan</span></p>
-            <p>We study how robots can use learned world models to plan and act in unfamiliar environments. These models predict the consequences of possible actions, while planning searches for actions that achieve the current goal. This lets robots reuse the same knowledge across tasks and adjust their behavior as goals and environments change.</p>
+            <p class="research-division"><span><strong>Knowledge</strong>World dynamics and skills</span><span><strong>Reasoning</strong>Explore, predict, and plan</span></p>
+            <p>We study how robots can acquire and use models of the physical world to solve unfamiliar tasks. By predicting the consequences of different actions, robots can plan how to achieve new goals. We are particularly interested in how robots can autonomously explore their environments, construct new models and skills, and reuse them across increasingly complex tasks.</p>
             <p class="representative-work"><strong>Examples:</strong>
               <span class="representative-example"><a href="https://universal-policy.github.io/unipi/" target="_blank" rel="noreferrer noopener">UniPi</a> generates video plans that can be translated into actions.</span>
               <span class="representative-example"><a href="https://www.boyuan.space/large-video-planner/" target="_blank" rel="noreferrer noopener">Large Video Planner</a> uses a pretrained video model to guide robot control.</span>
@@ -1264,8 +1246,8 @@ a:hover {
           </article>
           <article class="research-card">
             <h3><a class="research-topic-link" href="#publications" data-topic-link="multi-agent">Multi-Agent Intelligence</a></h3>
-            <p class="research-division"><span><strong>Knowledge</strong>Distributed across agents</span><span><strong>Reasoning</strong>Debate and verify</span></p>
-            <p>We study multiagent computation as a way to scale language-model intelligence. Rather than relying only on stronger individual models or longer reasoning traces, we train complementary agents and organize how they explore, verify, and combine solutions. The central question is how additional collective computation can produce capabilities beyond those of individual models.</p>
+            <p class="research-division"><span><strong>Knowledge</strong>Distributed across agents</span><span><strong>Reasoning</strong>Debate, verify, and coordinate</span></p>
+            <p>We study multiagent computation as a way to scale intelligence. We develop systems in which agents with complementary knowledge and capabilities communicate, explore, and verify each other's solutions. We are particularly interested in how groups of agents can autonomously organize their computation and accumulate shared knowledge to solve problems beyond the capabilities of individual agents.</p>
             <p class="representative-work"><strong>Examples:</strong>
               <span class="representative-example"><a href="https://composable-models.github.io/llm_debate/" target="_blank" rel="noreferrer noopener">Multi-agent debate</a> lets models critique and revise candidate answers.</span>
               <span class="representative-example"><a href="https://ardalabs.ai/MultiAgentVerification/" target="_blank" rel="noreferrer noopener">Multi-agent verification</a> combines multiple verifiers to evaluate candidate solutions.</span>
