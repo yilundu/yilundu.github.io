@@ -1217,7 +1217,7 @@ a:hover {
           <article class="research-card">
             <h3><a class="research-topic-link" href="#publications" data-topic-link="generative-model">Generative Inference</a></h3>
             <p class="research-division"><span><strong>Knowledge</strong>Solution spaces</span><span><strong>Reasoning</strong>Sample and refine</span></p>
-            <p>We study how to construct and refine solutions using a learned generative model. Sampling and optimization use the model to propose candidates and improve them. We develop representations and inference procedures to make this search reliable and adapt computation to the problem.</p>
+            <p>How much of the reasoning ability of a language model depends on how we sample from it? More generally, given a fixed generative model, we study how to use sampling and optimization to find better solutions as we increase the amount of computation at inference time.</p>
             <p class="representative-work"><strong>Examples:</strong>
               <span class="representative-example"><a href="https://aakaran.github.io/reasoning_with_sampling/" target="_blank" rel="noreferrer noopener">Reasoning with Sampling</a> improves language-model reasoning by changing the sampling procedure while keeping the model fixed.</span>
               <span class="representative-example"><a href="https://arxiv.org/abs/1903.08689" target="_blank" rel="noreferrer noopener">Deep EBMs</a> learn energy landscapes for generation and conditional inference.</span>
@@ -1227,7 +1227,7 @@ a:hover {
           <article class="research-card">
             <h3><a class="research-topic-link" href="#publications" data-topic-link="reasoning">Compositional Inference</a></h3>
             <p class="research-division"><span><strong>Knowledge</strong>Concepts, constraints, and skills</span><span><strong>Reasoning</strong>Compose and solve</span></p>
-            <p>We study how to combine learned models and task requirements to define new inference problems. Models of concepts, constraints, and skills provide reusable components, while inference searches for solutions that satisfy the combined requirements. We are also interested in how these compositional components can be discovered automatically from data and experience.</p>
+            <p>Consider learning to simulate a large number of interacting particles. If we can learn how pairs of particles interact, we can compose these interactions to simulate many more particles than we saw during training. How can we automatically discover such decompositions from data?</p>
             <p class="representative-work"><strong>Examples:</strong>
               <span class="representative-example"><a href="https://energy-based-model.github.io/Compositional-Visual-Generation-with-Composable-Diffusion-Models/" target="_blank" rel="noreferrer noopener">Composable diffusion models</a> combine learned concepts to generate unfamiliar combinations.</span>
               <span class="representative-example"><a href="https://diffusion-planning.github.io/" target="_blank" rel="noreferrer noopener">Diffuser</a> reuses a trajectory model under different goals and constraints.</span>
@@ -1237,7 +1237,7 @@ a:hover {
           <article class="research-card">
             <h3><a class="research-topic-link" href="#publications" data-topic-link="world-embodied">World Models &amp; Robotics</a></h3>
             <p class="research-division"><span><strong>Knowledge</strong>World dynamics and skills</span><span><strong>Reasoning</strong>Explore, predict, and plan</span></p>
-            <p>We study how robots can acquire and use models of the physical world to solve unfamiliar tasks. By predicting the consequences of different actions, robots can plan how to achieve new goals. We are particularly interested in how robots can autonomously explore their environments, construct new models and skills, and reuse them across increasingly complex tasks.</p>
+            <p>In RAX, a robot encountered an air fryer for which it had no model. By pulling on the handle and measuring how the drawer moved, it constructed a model of the appliance that it could use to plan. We study how robots can acquire and reuse such models and skills online.</p>
             <p class="representative-work"><strong>Examples:</strong>
               <span class="representative-example"><a href="https://universal-policy.github.io/unipi/" target="_blank" rel="noreferrer noopener">UniPi</a> generates video plans that can be translated into actions.</span>
               <span class="representative-example"><a href="https://www.boyuan.space/large-video-planner/" target="_blank" rel="noreferrer noopener">Large Video Planner</a> uses a pretrained video model to guide robot control.</span>
@@ -1247,7 +1247,7 @@ a:hover {
           <article class="research-card">
             <h3><a class="research-topic-link" href="#publications" data-topic-link="multi-agent">Multi-Agent Intelligence</a></h3>
             <p class="research-division"><span><strong>Knowledge</strong>Distributed across agents</span><span><strong>Reasoning</strong>Debate, verify, and coordinate</span></p>
-            <p>We study multiagent computation as a way to scale intelligence. We develop systems in which agents with complementary knowledge and capabilities communicate, explore, and verify each other's solutions. We are particularly interested in how groups of agents can autonomously organize their computation and accumulate shared knowledge to solve problems beyond the capabilities of individual agents.</p>
+            <p>In our initial work on multiagent debate, we used multiple copies of the same language model to propose and critique solutions. How should agents with different capabilities organize themselves to solve a new problem? How can they share what they learn across problems?</p>
             <p class="representative-work"><strong>Examples:</strong>
               <span class="representative-example"><a href="https://composable-models.github.io/llm_debate/" target="_blank" rel="noreferrer noopener">Multi-agent debate</a> lets models critique and revise candidate answers.</span>
               <span class="representative-example"><a href="https://ardalabs.ai/MultiAgentVerification/" target="_blank" rel="noreferrer noopener">Multi-agent verification</a> combines multiple verifiers to evaluate candidate solutions.</span>
