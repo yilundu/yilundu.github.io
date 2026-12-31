@@ -306,18 +306,15 @@ a:hover {
   padding: 18px 0;
 }
 
-.guiding-question .guiding-question-text {
-  max-width: 32em;
-  margin-inline: auto;
-  text-align: center;
+.guiding-question-text {
+  max-width: none;
+  font-size: clamp(21px, 2.25vw, 22px);
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 
 .guiding-question .guiding-question-label {
-  display: block;
-  margin-bottom: 0.3em;
   color: var(--accent);
-  font-size: 0.8em;
   font-weight: 700;
   letter-spacing: inherit;
   text-transform: none;
@@ -1182,7 +1179,7 @@ a:hover {
         <h2 class="sr-only">About Yilun Du</h2>
         <p class="bio-lead">We study how intelligent systems can acquire reusable knowledge, compose and reason with it at inference time, and reorganize it through experience.</p>
         <aside class="guiding-question" aria-labelledby="guiding-question-text">
-          <p class="bio-lead guiding-question-text" id="guiding-question-text"><span class="guiding-question-label">Central question:</span> What should intelligent systems learn in advance, what should they construct at inference time, and&nbsp;how should this division change with experience?</p>
+          <p class="bio-lead guiding-question-text" id="guiding-question-text"><span class="guiding-question-label">Central question:</span> What should intelligent systems learn in advance, what should they construct at inference time, and how should this division change with experience?</p>
           <p class="guiding-question-explanation">Unfamiliar tasks can often be decomposed into locally familiar pieces. We develop learned models of these components, ranging from constraints on valid solutions to predictions of how actions change the world. Inference allows us to compose these models and search for solutions to new problems that are consistent across models.</p>
           <p class="guiding-question-explanation">We are also interested in how intelligent systems can autonomously discover these reusable components. In the process of solving a new problem, an agent can actively explore its environment, acquire new knowledge, and immediately reason with this knowledge. Across problems, the agent can identify common structure in its solutions and reorganize its knowledge into increasingly general abstractions. A solution that initially requires substantial reasoning can itself become a reusable component for solving more complex problems.</p>
         </aside>
