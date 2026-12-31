@@ -257,7 +257,6 @@ a:hover {
 }
 
 .bio-section {
-  max-width: 890px;
   color: #39454a;
   font-size: 17px;
   line-height: 1.67;
@@ -265,6 +264,10 @@ a:hover {
 
 .bio-section p {
   margin: 0 0 14px;
+}
+
+.bio-section > p:not(.bio-lead) {
+  max-width: 890px;
 }
 
 .bio-section p:last-child {
@@ -297,16 +300,24 @@ a:hover {
 }
 
 .guiding-question {
-  max-width: 850px;
   margin: 22px 0 20px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 18px 0;
 }
 
+.guiding-question .guiding-question-text {
+  max-width: 32em;
+  margin-inline: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .guiding-question .guiding-question-label {
+  display: block;
+  margin-bottom: 0.3em;
   color: var(--accent);
-  font: inherit;
+  font-size: 0.8em;
   font-weight: 700;
   letter-spacing: inherit;
   text-transform: none;
@@ -1062,12 +1073,12 @@ a:hover {
   }
 
   .bio-lead {
-    font-size: 22px;
+    font-size: clamp(18px, 5vw, 22px);
   }
 
   .guiding-question {
-    margin: 22px 0 21px;
-    padding: 17px 0 18px;
+    margin: 16px 0 21px;
+    padding: 14px 0 18px;
   }
 
   .research-grid {
@@ -1171,12 +1182,12 @@ a:hover {
         <h2 class="sr-only">About Yilun Du</h2>
         <p class="bio-lead">We study how intelligent systems can acquire reusable knowledge, compose and reason with it at inference time, and reorganize it through experience.</p>
         <aside class="guiding-question" aria-labelledby="guiding-question-text">
-          <p class="bio-lead guiding-question-text" id="guiding-question-text"><span class="guiding-question-label">Central question:</span> What should intelligent systems learn in advance, what should they construct at inference time, and how should this division change with experience?</p>
+          <p class="bio-lead guiding-question-text" id="guiding-question-text"><span class="guiding-question-label">Central question:</span> What should intelligent systems learn in advance, what should they construct at inference time, and&nbsp;how should this division change with experience?</p>
           <p class="guiding-question-explanation">Unfamiliar tasks can often be decomposed into locally familiar pieces. We develop learned models of these components, ranging from constraints on valid solutions to predictions of how actions change the world. Inference allows us to compose these models and search for solutions to new problems that are consistent across models.</p>
           <p class="guiding-question-explanation">We are also interested in how intelligent systems can autonomously discover these reusable components. In the process of solving a new problem, an agent can actively explore its environment, acquire new knowledge, and immediately reason with this knowledge. Across problems, the agent can identify common structure in its solutions and reorganize its knowledge into increasingly general abstractions. A solution that initially requires substantial reasoning can itself become a reusable component for solving more complex problems.</p>
         </aside>
         <p>We study these ideas across generation, reasoning, and decision making, including systems that coordinate multiple models or agents. Our long-term goal is to understand how machines can autonomously develop increasingly general intelligence through interaction with the physical world.</p>
-        <p>I lead the <a href="https://embodied-minds-lab.github.io/" target="_blank" rel="noreferrer noopener">Embodied Minds Lab</a> at Harvard and am a part-time research scientist at <a href="https://research.nvidia.com/person/yilun-du" target="_blank" rel="noreferrer noopener">NVIDIA Research</a>. I received my PhD from MIT EECS, advised by Leslie Kaelbling, Tomas Lozano-Pérez, and Joshua B. Tenenbaum. Before Harvard, I held research roles at OpenAI and Google DeepMind.</p>
+        <p>I lead the <a href="https://embodied-minds-lab.github.io/" target="_blank" rel="noreferrer noopener">Embodied Minds Lab</a> at Harvard and am a part-time research scientist at <a href="https://research.nvidia.com/person/yilun-du" target="_blank" rel="noreferrer noopener">NVIDIA Research</a>. I received my PhD from MIT EECS, advised by Leslie Kaelbling, Tomas Lozano-Pérez, and Joshua B. Tenenbaum. Before Harvard, I held research roles at OpenAI, Meta AI Research, and Google DeepMind.</p>
       </section>
 
       <section class="content-section" id="research">
